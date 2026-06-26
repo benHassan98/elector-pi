@@ -5,13 +5,13 @@ export const UpdateProjectSchema = z.object({
 
   title: z.string().trim().min(3).max(30),
 
-  descritpion: z.string().trim().max(400),
+  description: z.string().trim().nonempty(),
 
   status: z.enum(["ACTIVE", "DONE"])
 })
   .partial({
     title: true,
-    descritpion: true,
+    description: true,
     status: true
   });
 

@@ -5,19 +5,24 @@ export const UpdateTaskSchema = z.object({
 
   title: z.string().trim().min(3).max(30),
 
-  descritpion: z.string().trim().max(400),
-
-  projectId: z.coerce.number().int().gt(0),
+  description: z.string().trim().nonempty(),
 
   priority: z.enum(["HIGH", "MID", "LOW"]),
 
   status: z.enum(["PENDING", "IN_PROGRESS", "DONE"]),
 
-  dueDate: z.date()
+  dueDate: z.string().refine(data => {
+    const [year, month] = data.split("/");
+    const yearNumber = Number.parseInt(year);
+    const monthNumber = Number.parseInt(month);
+    if (yearNumber < 2026 || yearNumber > 2030) return false;
+    if (monthNumber > 12 || monthNumber < 1) return false;
+    return true;
+  })
 })
   .partial({
     title: true,
-    descritpion: true,
+    description: true,
     priority: true,
     status: true,
     dueDate: true
