@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS tasks(
   title varchar(30),
   description varchar(400),
   priority priority_status,
+  status task_status,
   due_date timestamp,
   project_id integer not null,
   foreign key(project_id) references projects(id) on delete cascade,
